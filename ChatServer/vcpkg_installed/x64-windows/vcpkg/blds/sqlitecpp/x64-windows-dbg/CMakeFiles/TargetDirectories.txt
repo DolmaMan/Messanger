@@ -1,0 +1,6 @@
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/blds/sqlitecpp/x64-windows-dbg/CMakeFiles/SQLiteCpp.dir
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/blds/sqlitecpp/x64-windows-dbg/CMakeFiles/edit_cache.dir
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/blds/sqlitecpp/x64-windows-dbg/CMakeFiles/rebuild_cache.dir
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/blds/sqlitecpp/x64-windows-dbg/CMakeFiles/list_install_components.dir
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/blds/sqlitecpp/x64-windows-dbg/CMakeFiles/install.dir
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/blds/sqlitecpp/x64-windows-dbg/CMakeFiles/install/local.dir

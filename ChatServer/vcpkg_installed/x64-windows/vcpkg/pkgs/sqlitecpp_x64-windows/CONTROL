@@ -1,0 +1,14 @@
+Package: sqlitecpp
+Version: 3.3.2
+Depends: sqlite3, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 6791b2a9acf10799d8c0cb540435fc5084f7e23ccd4195341731833e6d19230c
+Description: SQLiteC++ (SQLiteCpp) is a smart and easy to use C++ SQLite3 wrapper.
+Default-Features: sqlite
+
+Package: sqlitecpp
+Feature: sqlite
+Architecture: x64-windows
+Multi-Arch: same
+Description: Deprecated; no effects

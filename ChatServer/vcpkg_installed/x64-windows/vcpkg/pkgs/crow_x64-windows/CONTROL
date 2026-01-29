@@ -1,0 +1,7 @@
+Package: crow
+Version: 1.2.1.2
+Depends: asio, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 177cfe02cbca1565c78eda87a0297b70fa891108ef584aa5ea3ee7855deedaa6
+Description: Very fast and easy to use C++ micro web framework

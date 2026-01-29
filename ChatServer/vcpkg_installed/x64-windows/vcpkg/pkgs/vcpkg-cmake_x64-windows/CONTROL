@@ -1,0 +1,5 @@
+Package: vcpkg-cmake
+Version: 2024-04-23
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 745780ec4a93693fa720331f89b439726c84dbb2e2ba9311ab05d542eb3a210f

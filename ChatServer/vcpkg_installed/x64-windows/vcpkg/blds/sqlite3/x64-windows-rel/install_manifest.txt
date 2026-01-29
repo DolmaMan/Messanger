@@ -1,0 +1,8 @@
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/lib/sqlite3.lib
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/bin/sqlite3.dll
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/include/sqlite3.h
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/include/sqlite3ext.h
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/include/sqlite3-vcpkg-config.h
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/share/unofficial-sqlite3/unofficial-sqlite3-targets.cmake
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/share/unofficial-sqlite3/unofficial-sqlite3-targets-release.cmake
+E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/pkgs/sqlite3_x64-windows/lib/pkgconfig/sqlite3.pc

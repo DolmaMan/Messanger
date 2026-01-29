@@ -1,0 +1,11 @@
+# ninja log v6
+69	1054	7899753681187008	CMakeFiles/SQLiteCpp.dir/src/Exception.cpp.obj	de7820b49c055b44
+14	1262	7899753680645136	CMakeFiles/SQLiteCpp.dir/src/Backup.cpp.obj	563ce530b5c7d557
+89	1644	7899753681391624	CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.obj	d44cb6286ad438c6
+26	1730	7899753680754986	CMakeFiles/SQLiteCpp.dir/src/Column.cpp.obj	4d1d6ce34a45ab11
+33	2041	7899753680824649	CMakeFiles/SQLiteCpp.dir/src/Database.cpp.obj	e1136c7d54cb9f90
+1263	2213	7899753693128248	CMakeFiles/SQLiteCpp.dir/src/Transaction.cpp.obj	740b3211409d3909
+1056	2561	7899753691107415	CMakeFiles/SQLiteCpp.dir/src/Statement.cpp.obj	d09bd3dd7f9a76cc
+2562	3082	7899753710173250	bin/SQLiteCpp.dll	82cc792b94ffe1d0
+2562	3082	7899753710173250	SQLiteCpp.lib	82cc792b94ffe1d0
+3084	3224	7899753711344165	CMakeFiles/install.util	8f9e0ac5097ffae7

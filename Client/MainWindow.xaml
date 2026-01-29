@@ -1,0 +1,521 @@
+﻿<Window x:Class="Client.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Messenger" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0E0A">
+
+    <Window.Resources>
+        <!-- Colors -->
+        <SolidColorBrush x:Key="PrimaryBg" Color="#0A0E0A"/>
+        <SolidColorBrush x:Key="SecondaryBg" Color="#0F1610"/>
+        <SolidColorBrush x:Key="TertiaryBg" Color="#1A251A"/>
+        <SolidColorBrush x:Key="AccentColor" Color="#2ECC71"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#8A8A8A"/>
+        <SolidColorBrush x:Key="MessageBg" Color="#151F15"/>
+        <SolidColorBrush x:Key="MyMessageBg" Color="#1E5631"/>
+        <SolidColorBrush x:Key="ReplyBg" Color="#1A3A1F"/>
+
+        <!-- Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#27AE60"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Icon Button Style -->
+        <Style x:Key="IconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource TertiaryBg}"/>
+                    <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- TextBox Style -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource SecondaryBg}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource TertiaryBg}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CaretBrush" Value="White"/>
+        </Style>
+
+        <!-- PasswordBox Style -->
+        <Style x:Key="ModernPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource SecondaryBg}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource TertiaryBg}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Auth View -->
+        <Grid x:Name="AuthView" Visibility="Visible">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="Messenger" 
+                           FontSize="32" 
+                           FontWeight="Bold" 
+                           Foreground="{StaticResource TextPrimary}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,40"/>
+
+                <!-- Sign In Panel -->
+                <StackPanel x:Name="SignInPanel" Visibility="Visible">
+                    <TextBlock Text="Sign In" 
+                               FontSize="20" 
+                               Foreground="{StaticResource TextPrimary}"
+                               Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Login" 
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="LoginTextBox" 
+                             Style="{StaticResource ModernTextBox}"
+                             Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Password" 
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="PasswordBox" 
+                                 Style="{StaticResource ModernPasswordBox}"
+                                 Margin="0,0,0,20"/>
+
+                    <Button Content="Sign In" 
+                            Style="{StaticResource ModernButton}"
+                            Click="SignIn_Click"
+                            Margin="0,0,0,15"/>
+
+                    <TextBlock HorizontalAlignment="Center">
+                        <Run Text="Don't have an account?" Foreground="{StaticResource TextSecondary}"/>
+                        <Hyperlink Click="ShowSignUp_Click" Foreground="{StaticResource AccentColor}" TextDecorations="None">
+                            <Run Text="Sign Up"/>
+                        </Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Sign Up Panel -->
+                <StackPanel x:Name="SignUpPanel" Visibility="Collapsed">
+                    <TextBlock Text="Sign Up" 
+                               FontSize="20" 
+                               Foreground="{StaticResource TextPrimary}"
+                               Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Name" 
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="NameTextBox" 
+                             Style="{StaticResource ModernTextBox}"
+                             Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Login" 
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="SignUpLoginTextBox" 
+                             Style="{StaticResource ModernTextBox}"
+                             Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Password" 
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="SignUpPasswordBox" 
+                                 Style="{StaticResource ModernPasswordBox}"
+                                 Margin="0,0,0,20"/>
+
+                    <Button Content="Sign Up" 
+                            Style="{StaticResource ModernButton}"
+                            Click="SignUp_Click"
+                            Margin="0,0,0,15"/>
+
+                    <TextBlock HorizontalAlignment="Center">
+                        <Run Text="Already have an account?" Foreground="{StaticResource TextSecondary}"/>
+                        <Hyperlink Click="ShowSignIn_Click" Foreground="{StaticResource AccentColor}" TextDecorations="None">
+                            <Run Text="Sign In"/>
+                        </Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+
+                <TextBlock x:Name="AuthErrorText" 
+                           Foreground="#FF4444"
+                           TextAlignment="Center"
+                           Margin="0,20,0,0"
+                           Visibility="Collapsed"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Chat View -->
+        <Grid x:Name="ChatView" Visibility="Visible">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="350"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Sidebar - Chats List -->
+            <Border Grid.Column="0" Background="{StaticResource SecondaryBg}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- User Info Header -->
+                    <Border Grid.Row="0" Background="{StaticResource TertiaryBg}" Padding="15">
+                        <Grid>
+                            <TextBlock x:Name="UserNameText" 
+                                       Text="User Name" 
+                                       FontSize="16" 
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimary}"
+                                       VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Contacts" 
+                                        Style="{StaticResource IconButton}"
+                                        Margin="0,0,5,0"
+                                        Click="Contacts_Click"/>
+                                <Button Content="Logout" 
+                                        Style="{StaticResource IconButton}"
+                                        Margin="0,0,5,0"
+                                        Click="Logout_Click"/>
+                                <Button Content="+" 
+                                        Style="{StaticResource IconButton}"
+                                        HorizontalAlignment="Stretch"
+                                        Click="NewChat_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Chats List -->
+                    <ListBox x:Name="ChatsListBox" 
+                            Grid.Row="2"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            SelectionChanged="Chat_SelectionChanged">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                Padding="15,12"
+                                                BorderThickness="0,0,0,1"
+                                                BorderBrush="{StaticResource TertiaryBg}">
+                                                <ContentPresenter/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource TertiaryBg}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#1A2530"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ContextMenu>
+                                        <ContextMenu Background="{StaticResource SecondaryBg}">
+                                            <MenuItem Header="Leave Chat" 
+                                              Click="LeaveChat_Click" 
+                                              Tag="{Binding}"
+                                              Foreground="#FF4444">
+                                                <MenuItem.Icon>
+                                                    <TextBlock Text="🚪" FontSize="14"/>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <MenuItem Header="Chat Info" 
+                                                Click="ChatInfo_Click" 
+                                                Tag="{Binding}"
+                                                Foreground="{StaticResource TextPrimary}">
+                                                <MenuItem.Icon>
+                                                    <TextBlock Text="ℹ️" FontSize="14"/>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <Separator Background="{StaticResource TertiaryBg}"/>
+                                            <MenuItem Header="Mute Notifications" 
+                                                Tag="{Binding}"
+                                                Foreground="{StaticResource TextPrimary}">
+                                                <MenuItem.Icon>
+                                                    <TextBlock Text="🔕" FontSize="14"/>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                        </ContextMenu>
+                                    </Grid.ContextMenu>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Ellipse Grid.Column="0" 
+                                         Width="40" Height="40"
+                                         Fill="{StaticResource AccentColor}"
+                                         VerticalAlignment="Top"/>
+
+                                    <StackPanel Grid.Column="1" Margin="12,0,8,0">
+                                        <TextBlock Text="{Binding Name}" 
+                                           FontWeight="SemiBold"
+                                           FontSize="14"
+                                           Foreground="{StaticResource TextPrimary}"/>
+                                        <TextBlock Text="{Binding DisplayLastMessage}" 
+                                           FontSize="12"
+                                           TextTrimming="CharacterEllipsis"
+                                           Foreground="{StaticResource TextSecondary}"
+                                           Margin="0,2,0,0"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="2"
+                                       Text="{Binding DisplayLastMessageTime}"
+                                       FontSize="11"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       VerticalAlignment="Top"
+                                       Margin="0,2,0,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                    <TextBlock Grid.Row="2"
+                       x:Name="LoadHintText"
+                       Text="Failed to load chats"
+                       Foreground="{StaticResource TextSecondary}"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"/>
+
+                </Grid>
+            </Border>
+
+            <!-- Right Side - Chat Window -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Chat Header -->
+                <Border Grid.Row="0" 
+                        Background="{StaticResource SecondaryBg}" 
+                        Padding="20,15"
+                        BorderThickness="0,0,0,1"
+                        BorderBrush="{StaticResource TertiaryBg}">
+                    <TextBlock x:Name="ChatNameText" 
+                               Text="Select a chat" 
+                               FontSize="16" 
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimary}"/>
+                </Border>
+
+                <!-- Messages Area -->
+                <ScrollViewer Grid.Row="1" 
+                              x:Name="MessagesScrollViewer"
+                              VerticalScrollBarVisibility="Auto"
+                              Background="{StaticResource PrimaryBg}"
+                              Padding="20">
+                    <ItemsControl x:Name="MessagesItemsControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,5">
+                                    <Border Background="{Binding Background}"
+                                            CornerRadius="8"
+                                            Padding="12,8"
+                                            MaxWidth="500"
+                                            HorizontalAlignment="{Binding Alignment}">
+                                        <Border.ContextMenu>
+                                            <ContextMenu Background="{StaticResource SecondaryBg}">
+                                                <MenuItem Header="Reply" Click="Reply_Click" Tag="{Binding}" 
+                                                          Foreground="{StaticResource TextPrimary}"/>
+                                                <MenuItem Header="Forward" Click="Forward_Click" Tag="{Binding}"
+                                                          Foreground="{StaticResource TextPrimary}"/>
+                                                <MenuItem Header="Edit" Click="Edit_Click" Tag="{Binding}"
+                                                          Visibility="{Binding CanEdit}"
+                                                          Foreground="{StaticResource TextPrimary}"/>
+                                                <MenuItem Header="Delete" Click="Delete_Click" Tag="{Binding}"
+                                                          Visibility="{Binding CanDelete}"
+                                                          Foreground="#FF4444"/>
+                                            </ContextMenu>
+                                        </Border.ContextMenu>
+                                        <StackPanel>
+                                            <!-- Reply indicator -->
+                                            <Border Background="{StaticResource ReplyBg}"
+                                                    CornerRadius="4"
+                                                    Padding="8,4"
+                                                    Margin="0,0,0,4"
+                                                    Visibility="{Binding ReplyVisibility}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding ReplyUserName}" 
+                                                               FontSize="11"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{StaticResource AccentColor}"/>
+                                                    <TextBlock Text="{Binding ReplyText}" 
+                                                               FontSize="11"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Foreground="{StaticResource TextSecondary}"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Forward indicator -->
+                                            <TextBlock Text="📤 Forwarded" 
+                                                       FontSize="11"
+                                                       FontStyle="Italic"
+                                                       Foreground="{StaticResource TextSecondary}"
+                                                       Margin="0,0,0,4"
+                                                       Visibility="{Binding ForwardVisibility}"/>
+
+                                            <TextBlock Text="{Binding UserName}" 
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource AccentColor}"
+                                                       Margin="0,0,0,4"
+                                                       Visibility="{Binding ShowUserName}"/>
+                                            <TextBlock Text="{Binding Message}" 
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource TextPrimary}"/>
+                                            <StackPanel Orientation="Horizontal" 
+                                                        HorizontalAlignment="Right"
+                                                        Margin="0,4,0,0">
+                                                <TextBlock Text="(edited)" 
+                                                           FontSize="10"
+                                                           FontStyle="Italic"
+                                                           Foreground="{StaticResource TextSecondary}"
+                                                           Margin="0,0,5,0"
+                                                           Visibility="{Binding EditedVisibility}"/>
+                                                <TextBlock Text="{Binding SendDate}" 
+                                                           FontSize="11"
+                                                           Foreground="{StaticResource TextSecondary}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="1"
+                   x:Name="SelectHintText"
+                   Text="Select chat to message"
+                   Foreground="{StaticResource TextSecondary}"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"/>   
+
+                <!-- Reply/Edit Bar -->
+                <Border Grid.Row="2" 
+                        x:Name="ActionBar"
+                        Background="{StaticResource TertiaryBg}" 
+                        Padding="20,10"
+                        Visibility="Collapsed">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock x:Name="ActionBarTitle" 
+                                       Text="Reply to:" 
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentColor}"/>
+                            <TextBlock x:Name="ActionBarText" 
+                                       Text="Message text" 
+                                       FontSize="12"
+                                       TextTrimming="CharacterEllipsis"
+                                       Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
+                        <Button Content="✕" 
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource IconButton}"
+                                Click="CancelAction_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- Message Input -->
+                <Border Grid.Row="3" 
+                        x:Name="MessageInput"
+                        Visibility="Collapsed"
+                        Background="{StaticResource SecondaryBg}" 
+                        Padding="20,15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="MessageTextBox" 
+                                 Style="{StaticResource ModernTextBox}"
+                                 Grid.Column="0"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="False"
+                                 MaxHeight="100"
+                                 LostKeyboardFocus="MessageTextBox_LostKeyboardFocus"
+                                 KeyDown="MessageTextBox_KeyDown"/>
+
+                        <Button Grid.Column="1" 
+                                x:Name="SendButton"
+                                Content="Send" 
+                                Style="{StaticResource ModernButton}"
+                                Margin="10,0,0,0"
+                                Click="SendMessage_Click"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

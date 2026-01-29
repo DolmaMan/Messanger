@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/ChatServer/ChatServer/vcpkg_installed/x64-windows/vcpkg/blds/sqlite3/x64-windows-dbg/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
